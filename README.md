@@ -4,10 +4,9 @@ A lightweight Flutter to-do list app for adding, viewing, and deleting tasks acr
 
 ## Features
 
-- **Add tasks** via the `"Enter a Task"` text field using the **Add** button or by pressing Enter/Submit on the keyboard.
-- **Input validation** that trims whitespace and ignores empty submissions.
-- **Delete tasks** individually using the red trash icon next to each item.
-- **Empty state** displaying `"No tasks added yet"` when the list is empty.
+- **Add tasks** via the `"Enter a Task"` text field and the rounded **Add** button.
+- **View tasks** in a scrollable list (`ListView.builder`).
+- **Delete tasks** individually using the red trash icon (`Icons.delete`) next to each item.
 - **Custom typography** featuring the `gtafont` font (`assets/fonts/gtafont.otf`) on the centered `"TO DO LIST"` app bar.
 
 ## Tech Stack & Dependencies
@@ -76,12 +75,14 @@ flutter build web    # Web
 All app logic lives in `MainApp` (`lib/main.dart`), a single `StatefulWidget`:
 
 - Tasks are stored in an in-memory `List<String>` named `tasklist`.
-- A `TextEditingController` (`textController`) manages the input field and is cleaned up in `dispose()`.
-- `_addTask()` trims the input, skips empty strings, appends the task inside `setState`, and clears the text field.
-- When `tasklist` has items, `ListView.builder` renders each task row alongside a delete `MaterialButton` (`Icons.delete`) that removes the item by index.
+- A `TextEditingController` (`textController`) manages the `"Enter a Task"` input field.
+- Pressing the **Add** `MaterialButton` appends `textController.text` to `tasklist` inside `setState` and clears the text field.
+- A `Flexible` `ListView.builder` renders each task row alongside a delete `MaterialButton` (`Icons.delete`) that removes the item by index via `tasklist.removeAt(index)`.
 
-## Current Limitations
+## Current Limitations & Notes
 
 - **No persistence:** Tasks are kept in memory only and reset when the app is restarted.
+- **No input validation or empty state:** Empty/whitespace entries can be added, there is no keyboard submit handler (`onSubmitted`), and an empty list renders blank space instead of a placeholder message.
 - **No completion or editing:** Tasks can currently only be added and deleted.
+- **Minor cleanup opportunities in `lib/main.dart`:** `displayText` is declared but unused, `textController` is not disposed in `dispose()`, and `MainApp` omits a `const` constructor with `super.key`.
 - **No automated tests:** There is currently no `test/` directory.
